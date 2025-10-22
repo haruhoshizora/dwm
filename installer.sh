@@ -1,22 +1,13 @@
 #!/bin/bash
-# =============================================
-#  ⚙️ Arch Linux Setup Script by Haru Hoshizora
-# =============================================
-
-# ---- COLORS ----
-RED="\e[31m"
-GREEN="\e[32m"
-YELLOW="\e[33m"
-RESET="\e[0m"
 
 # ---- ERROR FUNCTION ----
 error_exit() {
-    echo -e "${RED}❌ ERROR:${RESET} $1"
+    echo -e "ERROR: $1"
     exit 1
 }
 
 # ---- CHECK INTERNET ----
-echo -e "${YELLOW}🌐 Checking internet connection...${RESET}"
+echo -e "Checking internet connection..."
 ping -c 1 archlinux.org &>/dev/null || error_exit "No internet connection. Connect and try again."
 
 # ---- CHECK ROOT ----
@@ -30,11 +21,11 @@ if ! grep -qi "arch" /etc/os-release; then
 fi
 
 # ---- UPDATE SYSTEM ----
-echo -e "${YELLOW}📦 Updating system packages...${RESET}"
+echo -e "Updating system packages..."
 pacman -Syyu --noconfirm || error_exit "Failed to update system."
 
 # ---- INSTALL BASE PACKAGES ----
-echo -e "${YELLOW}🔧 Installing required packages...${RESET}"
+echo -e "Installing required packages..."
 pacman -S --needed --noconfirm \
     alacritty brightnessctl dmenu feh git go \
     noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra \
@@ -42,12 +33,12 @@ pacman -S --needed --noconfirm \
     xorg-server xorg-xinit xorg-xrandr xorg-xsetroot || error_exit "Failed to install packages."
 
 # ---- CREATE DIRECTORIES ----
-echo -e "${YELLOW}📁 Creating directories...${RESET}"
+echo -e "Creating directories..."
 mkdir -p ~/public-repos || error_exit "Failed to create ~/public-repos directory."
 mkdir -p ~/.config || error_exit "Failed to create ~/.config directory."
 
 # ---- CLONE YAY ----
-echo -e "${YELLOW}⬇️ Cloning yay AUR helper...${RESET}"
+echo -e "Cloning yay AUR helper..."
 cd ~/public-repos || error_exit "Failed to access ~/public-repos"
 git clone https://aur.archlinux.org/yay.git || error_exit "Failed to clone yay."
 
@@ -56,11 +47,11 @@ cd yay || error_exit "Failed to enter yay directory."
 sudo -u "$SUDO_USER" makepkg -si --noconfirm || error_exit "Failed to build yay."
 
 # ---- INSTALL AUR PACKAGES ----
-echo -e "${YELLOW}🌍 Installing AUR packages (google-chrome, jamesdsp)...${RESET}"
+echo -e "Installing AUR packages (google-chrome, jamesdsp)..."
 sudo -u "$SUDO_USER" yay -S --noconfirm google-chrome jamesdsp || error_exit "Failed to install AUR packages."
 
 # ---- CLONE DWM ----
-echo -e "${YELLOW}⬇️ Cloning DWM...${RESET}"
+echo -e "Cloning DWM..."
 cd ~/public-repos || error_exit "Failed to access ~/public-repos"
 git clone https://git.suckless.org/dwm || error_exit "Failed to clone dwm."
 
@@ -68,7 +59,7 @@ git clone https://git.suckless.org/dwm || error_exit "Failed to clone dwm."
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SETUP_DIR="$SCRIPT_DIR/setup-files"
 
-echo -e "${YELLOW}🗂️ Copying configuration files...${RESET}"
+echo -e "Copying configuration files..."
 
 # X11
 cp "$SETUP_DIR/40-touchpad.conf" /etc/X11/xorg.conf.d/ || error_exit "Failed to copy touchpad config."
@@ -91,11 +82,11 @@ cp "$SETUP_DIR/xinitrc" ~ || error_exit "Failed to copy xinitrc."
 mv ~/xinitrc ~/.xinitrc
 
 # ---- BUILD DWM ----
-echo -e "${YELLOW}🧱 Building DWM...${RESET}"
+echo -e "Building DWM..."
 cd ~/public-repos/dwm || error_exit "Failed to access DWM directory."
 make clean install || error_exit "Failed to build/install DWM."
 
 # ---- DONE ----
-echo -e "${GREEN}✅ Setup complete!${RESET}"
-echo -e "${YELLOW}You can now start DWM with 'startx'.${RESET}"
+echo -e "Setup complete!"
+echo -e "You can now start DWM with 'startx'."
 

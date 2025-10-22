@@ -1,4 +1,4 @@
-# DWM 6.6 Setup 🖤
+# DWM 6.6 Setup
 
 This repository contains a full Arch Linux + DWM 6.6 setup script.  
 Follow these steps to set up a minimal Arch system with DWM, essential apps, and configs.

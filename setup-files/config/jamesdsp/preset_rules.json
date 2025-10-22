@@ -1,0 +1,16 @@
+[
+    {
+        "deviceId": "alsa_card.pci-0000_03_00.6",
+        "deviceName": "Family 17h/19h/1ah HD Audio Controller",
+        "preset": "default",
+        "routeId": "[Out] Speaker",
+        "routeName": "Speaker"
+    },
+    {
+        "deviceId": "alsa_card.pci-0000_03_00.6",
+        "deviceName": "Family 17h/19h/1ah HD Audio Controller",
+        "preset": "kz",
+        "routeId": "[Out] Headphones",
+        "routeName": "Headphones"
+    }
+]

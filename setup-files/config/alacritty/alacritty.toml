@@ -1,0 +1,6 @@
+[colors.primary]
+background = "#000000"
+foreground = "#A0B3BB"
+
+[window]
+padding = { x = 8, y = 6 }
